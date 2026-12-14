@@ -1,36 +1,25 @@
-# FloodMapper Workspace — GhostisLive
+# FloodMapper - GhostisLive
 
-Individual contributor workspace for **DisasterLens — FloodMapper**, focused on satellite-based flood extent mapping.
+Workspace for DisasterLens / FloodMapper (Issue #2). Looked at the STURM-Flood data (local/Colab run), no training.
 
-## Dataset Source
+## Dataset
 
-This workspace uses the **STURM-Flood** dataset (Sentinel-1 SAR + Sentinel-2 optical imagery paired with Copernicus EMS flood-water masks):
+STURM-Flood (Sentinel-1 SAR + Sentinel-2 optical + Copernicus EMS flood masks).  
+Source: https://zenodo.org/records/12748983 (DOI 10.5281/zenodo.12748983)
 
-- **Zenodo (original):** [STURM-Flood](https://zenodo.org/records/12748983) — DOI `10.5281/zenodo.12748983`
-- **Official repository:** [STURM-WEO/STURM-Flood](https://github.com/STURM-WEO/STURM-Flood)
-- **Paper:** Notarangelo et al. (2025), *STURM-Flood: a curated dataset for deep learning-based flood extent mapping*, *Big Earth Data*, DOI `10.1080/20964471.2025.2458714`
-- **Kaggle mirror (from `Flood-Mapping/README.md`):** [Satellite Imagery Dataset for Flood Mapping](https://www.kaggle.com/datasets/cosmicvoyager06/satellite-imagery-dataset-for-flood-mapping)
+No data committed.
 
-Raw data and model weights stay local (`data/` is git-ignored territory) and are never committed.
+## Key findings
 
-## Planned Approach
+- Layout matches expected structure: `Sentinel1/S1`, `Sentinel1/Floodmaps`, `Sentinel2/S2`, `Sentinel2/Floodmaps`, plus metadata CSVs.
+- Counts: 21602 S1 images/masks, 2675 S2 images/masks.
+- Metadata: S1 (21602 rows, 27 countries), S2 (2675 rows, 19 countries); includes event/country/tile/EPSG/date fields.
+- S1 tiles (sample): 128x128, 2 bands (VV/VH), float32, EPSG:32632, nodata 0.0, no NaNs. Values seen around ~ -0.15 to 1.08.
+- S2 tiles (sample): 128x128, 9 bands, float64, EPSG:32630, nodata NaN, no NaNs. Values seen around ~ -0.46 to 5.15.
+- Masks: same 128x128 size, 1 band. S1 masks uint8 (nodata 99), S2 masks int32 (nodata 99). No NaNs in sampled masks.
+- Mask values are not just 0/1: S1 sample uniques `[0,1,2,4,5]`, S2 `[0,1,2,3,4,5]`. Class meaning needs to be checked from STURM-Flood docs before training.
+- Rough flood-pixel ratio (counting value > 0, 100-mask sample): S1 mean 0.166 (min 0.011, max 0.866); S2 mean 0.263 (min 0.010, max 1.0). Rough only because mask classes aren’t mapped yet.
 
-1. **Inspect the data:** tile dimensions, band/channel layout, mask encoding, and how many events/regions the dataset covers.
-2. **EDA:** channel distributions, flood vs. non-flood pixel balance, and a few image/mask pairs side by side.
-3. **Preprocessing:** per-tile normalization, NaN handling, and reproducible train/val/test splits by event (not by tile) to avoid leakage.
-4. **Baseline:** water-index threshold (NDWI where optical bands exist) plus a pixel-level Random Forest on spectral/backscatter features — something interpretable to beat.
-5. **Segmentation model:** U-Net trained on image patches, input channels = available SAR/optical bands.
-6. **Evaluation:** Precision, Recall, F1, and IoU on the held-out split, per event.
-7. **Visualization:** input → ground truth → prediction panels to inspect spatial errors and false positives.
+## How to run
 
-## Workspace Structure
-
-```text
-Flood-Mapping/GhostisLive/
-├── flood_mapping.ipynb   # Planned workflow / starter notebook
-└── README.md             # Approach and dataset documentation
-```
-
-## Status
-
-Workspace setup only. No data downloaded, nothing trained or evaluated yet.
+Run `flood_mapping.ipynb` on a local extract at `data/STURM-Flood/Dataset/` (needs `rasterio`, `numpy`, `pandas`, `matplotlib`).
