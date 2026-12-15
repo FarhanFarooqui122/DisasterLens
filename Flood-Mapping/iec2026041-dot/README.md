@@ -1,47 +1,54 @@
-FloodMapper
+# FloodMapper – Individual Contributor Workspace
 
-1. Introduction
+## Contributor
+- **GitHub Username:** iec2026041-dot
 
-FloodMapper is an individual workspace created as part of the DisasterLens project. The objective is to explore geospatial data and develop techniques for identifying and visualizing flood-affected regions.
+## Project Overview
+This workspace is dedicated to exploring and developing a basic implementation of FloodMapper, a project focused on flood mapping using satellite imagery.
 
-2. Proposed Approach
+The initial work focuses on understanding water indices and experimenting with basic water detection techniques.
 
-My planned approach consists of the following steps:
+## Dataset Sources
 
-Dataset Collection: Find publicly available flood-related datasets containing geographical and environmental information.
+The following datasets are identified as potential sources for this project:
 
-Data Exploration: Understand the dataset structure, features, missing values, and geographical coordinates.
+1. **Kaggle:** [Satellite Imagery Dataset for Flood Mapping](https://www.kaggle.com/datasets/cosmicvoyager06/satellite-imagery-dataset-for-flood-mapping)
+2. **Zenodo:** [Flood Dataset](https://zenodo.org/records/12748983)
 
-Data Preprocessing: Clean the data, handle missing values, and prepare it for analysis.
+**Current status:** The actual datasets have not yet been downloaded or inspected. Dataset structure, available bands, labels, metadata, licensing, and usage conditions still need to be verified.
 
-Exploratory Data Analysis: Identify patterns and relationships in flood-related information.
+## Current Implementation
 
-Geospatial Visualization: Use Python mapping and visualization libraries to represent geographical data.
+The notebook `flood_mapping.ipynb` currently contains:
 
-Flood Mapping: Explore methods to identify and visualize potentially flood-affected areas.
+- Python library imports and basic setup.
+- Satellite band normalization demonstration.
+- NDWI (Normalized Difference Water Index) calculation.
+- MNDWI (Modified Normalized Difference Water Index) calculation.
+- Synthetic satellite-like data generation.
+- Basic threshold-based water detection.
+- Visualization of synthetic bands, indices, and detected water regions.
+- IoU calculation using an artificially generated reference mask.
 
-3. Technologies to Explore
+## Important Note About Experiments
 
-Python
+All experiments currently performed in the notebook use **synthetic data** generated for demonstration purposes.
 
-Jupyter Notebook
+No real satellite dataset has been processed, and no real-world flood detection performance has been evaluated.
 
-Pandas and NumPy
+The threshold-based method is a basic demonstration and is not a complete flood mapping solution.
 
-Matplotlib
+## Future Work
 
-GeoPandas
+- Download and inspect the actual dataset.
+- Understand its image format, spectral bands, labels, and metadata.
+- Preprocess the real satellite imagery.
+- Develop and evaluate a baseline flood detection approach.
+- Compare predictions with available ground-truth labels.
+- Document evaluation results, limitations, and possible improvements.
 
-Folium
+## Current Status
 
-4. Dataset Source
+<badge>Exploratory stage</badge>
 
-Dataset: To be selected.
-
-Potential source: Google Earth Engine Data Catalog
-
-The final dataset will be selected based on its relevance to flood mapping and availability of geographical information.
-
-5. Notebook
-
-The flood_mapping.ipynb notebook will contain dataset exploration, preprocessing, analysis, experiments, and geospatial visualizations.
+The individual workspace and initial synthetic experiments have been created. Real dataset integration and model development are pending.
