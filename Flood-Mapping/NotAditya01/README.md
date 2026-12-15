@@ -1,14 +1,19 @@
 # FloodMapper Workspace - NotAditya01
 
+## STURM-Flood Exploration (Issue #41)
+Explored the STURM-Flood dataset from Zenodo (12748983) locally with `rasterio` and `matplotlib` in `flood_mapping.ipynb`.
+
+What I found from the metadata and sampled GeoTIFFs (with `nodata=99` excluded before calculating mask class percentages):
+- Sentinel-1 has 21,602 paired chips (S1 + Floodmaps) across 19 UTM zones, mostly riverine floods (15,487) and flash floods (5,709).
+- Sentinel-2 has 2,675 paired chips (S2 + Floodmaps) across 16 UTM zones, mostly flash floods (1,697) and riverine floods (807).
+- All sampled chips are 128x128. Sentinel-1 images are 2-band `float32` (`nodata=0.0`) and Sentinel-2 images are 9-band `float64` (`nodata=None`).
+- Flood masks are single-band 128x128 (`uint8` for S1, `int32` for S2) with `nodata=99.0` and discrete classes (`0, 1, 2, 3, 4, 5`).
+- Across 51 Sentinel-1 and 51 Sentinel-2 masks sampled across the dataset, class 0 makes up most valid pixels (81.30% in S1, 73.26% in S2). Class 1 varies widely across chips rather than sitting in a fixed 1.3% to 5.6% range: the per-chip median is 2.39% for S1 and 3.61% for S2, while the mean is 14.08% for S1 (0.00% to 100.00%, with 13 of 51 chips having 0% class 1) and 20.72% for S2 (0.01% to 87.22%). Weighted or dice/iou loss will matter during training.
+
 ## Planned Approach
-1. **Data check & preprocessing:** Inspect satellite image dimensions, color channels, masks, and class balance locally before training.
-2. **Baseline classification:** Start with a simple CNN / transfer-learning baseline to separate flood and non-flood scenes.
-3. **Segmentation experiments:** Move to a U-Net style model to map flooded regions and compare IoU / Dice / F1 metrics.
-4. **Visualization:** Plot predictions alongside ground truth masks to inspect false positives (shadows, dark water bodies).
+1. Preprocess S1 and S2 bands separately and mask out `nodata=99` pixels before computing metrics or training.
+2. Start with a simple CNN baseline for flood vs non-flood segmentation.
+3. Move to a U-Net style segmentation model and track IoU, Dice, and F1.
+4. Plot predictions next to ground truth masks to inspect false positives.
 
-## Dataset Source
-Using the dataset documented in `Flood-Mapping/README.md`:
-- **Kaggle:** [Satellite Imagery Dataset for Flood Mapping](https://www.kaggle.com/datasets/cosmicvoyager06/satellite-imagery-dataset-for-flood-mapping)
-- **Original Source:** [Zenodo - Flood Dataset](https://zenodo.org/records/12748983)
-
-No raw datasets or model weights are stored in this repository.
+No raw datasets or weights are stored here.
