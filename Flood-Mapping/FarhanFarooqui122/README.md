@@ -7,9 +7,8 @@ Unlike a planning scaffold, the notebook is a runnable end-to-end pipeline that 
 
 ## Contents
 ```text
-<your-github-username>/
-├── notebooks/
-│   └── FloodMapper_S1_ChangeDetection.ipynb
+<FarhanFarooqui122>/
+│── FloodMapper_S1_ChangeDetection.ipynb
 └── README.md
 ```
 
